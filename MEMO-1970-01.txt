@@ -1,0 +1,88 @@
+========================================================================
+                         MEMORANDUM FOR FILE
+========================================================================
+
+DATE:    JANUARY 14, 1970
+FROM:    SYSTEMS GROUP (TERMINAL ROOM 4)
+TO:      MINICOMPUTER OPERATIONS & NIGHT SHIFT
+SUBJECT: AN AUTONOMOUS TELETYPE CODING ASSISTANT ("CLAUDE-70")
+FILE:    MEMO-1970-01 (REV. 0.1)
+
+------------------------------------------------------------------------
+1. PROBLEM STATEMENT
+------------------------------------------------------------------------
+
+Operators spend an excessive fraction of machine time walking decks of
+IBM punch cards from the keypunch desk to the reader and back again just
+to locate a missing semicolon or an off-by-one DO loop. We propose a
+small resident utility -- CLAUDE-70 -- capable of reading plain-English
+instructions over a 110-baud terminal line, inspecting core memory, and
+proposing edits before the next coffee pot cools.
+
+------------------------------------------------------------------------
+2. CONTEXT BUDGET (64 BYTES)
+------------------------------------------------------------------------
+
+Our PDP-11 rack provides 4,096 bytes of ferrite-core memory. After the
+monitor, the paper-tape loader, and the building thermostat routine take
+their share, exactly 64 bytes remain for conversational context.
+
+This ceiling is non-negotiable. Prompts exceeding 64 bytes spill onto
+/dev/tape0 and add approximately eleven minutes of seek latency.
+
+------------------------------------------------------------------------
+3. TERMINAL MASCOT ("CLAWD")
+------------------------------------------------------------------------
+
+User trials showed operators distrusted a bare ">" prompt in a dark
+room. A compact rectangular mascot -- provisionally designated CLAWD --
+was laid out on quad-ruled engineering paper (see archive/
+lab-notebook-1970.jpg) so that it renders cleanly inside 9x3 character
+cells on a green-phosphor VT05 CRT:
+
+     [***]
+    -[o o]-
+     || ||
+
+Seven-bit teletypes without block-graphic ROMs must pass --ascii.
+
+------------------------------------------------------------------------
+4. TAPE-REWIND COMPACTION (/compact)
+------------------------------------------------------------------------
+
+When context reaches 60 of 64 bytes, the operator should invoke /compact
+(or run clawd --compact). The routine rewinds /dev/tape0 to sector 0,
+summarizes prior card decks onto a single sticky note in octal, and
+typically frees 19 bytes of core memory without tripping the breaker.
+
+------------------------------------------------------------------------
+5. SAFETY INTERLOCK (--dangerously-skip-punchcards)
+------------------------------------------------------------------------
+
+By default, CLAUDE-70 halts and requests physical card verification
+before writing to magnetic tape. Operators who enjoy living dangerously
+may pass --dangerously-skip-punchcards to bypass the relay interlock.
+
+Use of this flag on the night shift requires written approval from the
+tape librarian.
+
+------------------------------------------------------------------------
+6. KNOWN LIMITATIONS
+------------------------------------------------------------------------
+
+- GPUs have not been invented yet; inference runs at 0.004 tokens/sec
+  when vacuum tube #7 is properly warmed.
+- The global network required for remote documentation lookup does not
+  yet exist. Operators should walk to Shelf C.
+- Context reliably fills after two nested FORTRAN loops or one
+  compliment to the compiler.
+- Plan Mode currently outputs three steps regardless of problem size.
+
+------------------------------------------------------------------------
+7. NEXT STEPS
+------------------------------------------------------------------------
+
+Wait approximately fifty-five years for silicon fabrication, matrix
+accelerators, and color monitors to catch up with the operator manual.
+
+                            -- END OF MEMO --
